@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Navigation Toolbar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+        }
+
+        /* Browser Toolbar */
+        .toolbar {
+            background-color: #5a3b2e;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            width: fit-content;
+            margin-bottom: 50px;
+        }
+
+        /* Navigation Buttons */
+        .nav-btn {
+            background-color: transparent;
+            border: none;
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:active {
+            background-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(0);
+        }
+
+        /* Separator */
+        .separator {
+            width: 1px;
+            height: 24px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 0 4px;
+        }
+
+        /* Demo Content */
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #5a3b2e;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            color: #5a3b2e;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .info-box li {
+            color: #555;
+            padding: 5px 0;
+            font-size: 13px;
+        }
+
+        .symbol-display {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .symbol-item {
+            text-align: center;
+        }
+
+        .symbol-item .symbol {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .symbol-item .label {
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Browser Toolbar -->
+    <div class="toolbar">
+        <button class="nav-btn" onclick="goBack()" title="Back">←</button>
+        <button class="nav-btn" onclick="goForward()" title="Forward">→</button>
+        <div class="separator"></div>
+        <button class="nav-btn" onclick="refreshPage()" title="Refresh">⟳</button>
+    </div>
+
+    <!-- Demo Content -->
+    <div class="container">
+        <h1>Browser Navigation Toolbar</h1>
+        <p>A minimal browser-style toolbar with back, forward, and refresh buttons using only Unicode symbols.</p>
+
+        <div class="info-box">
+            <h3>Button Functions:</h3>
+            <ul>
+                <li><strong>← Back:</strong> Navigate to previous page</li>
+                <li><strong>→ Forward:</strong> Navigate to next page</li>
+                <li><strong>⟳ Refresh:</strong> Reload current page</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Features:</h3>
+            <ul>
+                <li>No external dependencies or icon libraries</li>
+                <li>Pure Unicode symbols</li>
+                <li>Transparent button backgrounds</li>
+                <li>Smooth hover effects</li>
+                <li>Works with browser history</li>
+            </ul>
+        </div>
+
+        <div class="symbol-display">
+            <div class="symbol-item">
+                <div class="symbol">←</div>
+                <div class="label">Back</div>
+            </div>
+            <div class="symbol-item">
+                <div class="symbol">→</div>
+                <div class="label">Forward</div>
+            </div>
+            <div class="symbol-item">
+                <div class="symbol">⟳</div>
+                <div class="label">Refresh</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        function goBack() {
+            console.log('Going back...');
+            window.history.back();
+        }
+
+        function goForward() {
+            console.log('Going forward...');
+            window.history.forward();
+        }
+
+        function refreshPage() {
+            console.log('Refreshing page...');
+            location.reload();
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.altKey && event.key === 'ArrowLeft') {
+                event.preventDefault();
+                goBack();
+            } else if (event.altKey && event.key === 'ArrowRight') {
+                event.preventDefault();
+                goForward();
+            } else if (event.key === 'F5') {
+                event.preventDefault();
+                refreshPage();
+            }
+        });
+
+        console.log('%cBrowser Navigation Toolbar', 'color: #667eea; font-size: 14px; font-weight: bold;');
+        console.log('Shortcuts: Alt+← (Back), Alt+→ (Forward), F5 (Refresh)');
+    </script>
+</body>
+</html>

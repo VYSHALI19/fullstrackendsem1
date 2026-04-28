@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Navigation Bar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .navbar-container {
+            background: #3e3e3e;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: fit-content;
+        }
+
+        .nav-button {
+            background-color: #5a4a42;
+            border: none;
+            color: #ffffff;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:hover {
+            background-color: #6d5a52;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-button:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #4a3a32;
+        }
+
+        .nav-button:disabled:hover {
+            background-color: #4a3a32;
+            transform: none;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .separator {
+            width: 1px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 6px;
+        }
+
+        .demo-content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .demo-content h1 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .demo-content p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .info-box strong {
+            color: #667eea;
+        }
+
+        .button-labels {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .button-label {
+            text-align: center;
+        }
+
+        .button-label-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar-container">
+        <button class="nav-button" id="backBtn" title="Go back (Alt + ←)" aria-label="Back">
+            ←
+        </button>
+        <button class="nav-button" id="forwardBtn" title="Go forward (Alt + →)" aria-label="Forward">
+            →
+        </button>
+        <div class="separator"></div>
+        <button class="nav-button" id="refreshBtn" title="Refresh page (F5)" aria-label="Refresh">
+            ⟳
+        </button>
+    </div>
+
+    <div class="demo-content">
+        <h1>🌐 Browser Navigation Bar</h1>
+        <p>This is a demonstration of a modern browser-style navigation bar with three essential buttons.</p>
+        
+        <div class="info-box">
+            <strong>How it works:</strong>
+            <ul style="margin-top: 10px; margin-left: 20px;">
+                <li>← <strong>Back button:</strong> Navigate to the previous page in history</li>
+                <li>→ <strong>Forward button:</strong> Navigate to the next page in history</li>
+                <li>⟳ <strong>Refresh button:</strong> Reload the current page</li>
+            </ul>
+        </div>
+
+        <div class="button-labels">
+            <div class="button-label">
+                <div class="button-label-icon">←</div>
+                <div>Back</div>
+            </div>
+            <div class="button-label">
+                <div class="button-label-icon">→</div>
+                <div>Forward</div>
+            </div>
+            <div class="button-label">
+                <div class="button-label-icon">⟳</div>
+                <div>Refresh</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const backBtn = document.getElementById('backBtn');
+        const forwardBtn = document.getElementById('forwardBtn');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        // Back button functionality
+        backBtn.addEventListener('click', () => {
+            window.history.back();
+        });
+
+        // Forward button functionality
+        forwardBtn.addEventListener('click', () => {
+            window.history.forward();
+        });
+
+        // Refresh button functionality
+        refreshBtn.addEventListener('click', () => {
+            location.reload();
+        });
+
+        // Optional: Disable back/forward buttons if there's no history
+        // (Note: Modern browsers restrict this for security reasons, but we can try)
+        function updateButtonStates() {
+            // This is a visual indicator - actual history checking is restricted by browsers
+            try {
+                // In same-origin pages, you might have access to history length
+                if (window.history.length <= 1) {
+                    backBtn.disabled = true;
+                } else {
+                    backBtn.disabled = false;
+                }
+            } catch (e) {
+                // If we can't check, keep buttons enabled
+                backBtn.disabled = false;
+            }
+        }
+
+        // Update button states on load
+        updateButtonStates();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Alt + Left Arrow = Back
+            if (e.altKey && e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.history.back();
+            }
+            // Alt + Right Arrow = Forward
+            if (e.altKey && e.key === 'ArrowRight') {
+                e.preventDefault();
+                window.history.forward();
+            }
+            // F5 = Refresh (already handled by browser, but we can add custom handling)
+            if (e.key === 'F5') {
+                e.preventDefault();
+                location.reload();
+            }
+        });
+
+        // Add ripple effect on click
+        [backBtn, forwardBtn, refreshBtn].forEach(button => {
+            button.addEventListener('mousedown', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Vercel Build Configuration
+[build]
+command = "cd frontend && npm install && npm run build"
+
+# Vercel Functions Configuration
+[functions."api/**.js"]
+runtime = "nodejs18.x"
+
+# Environment-specific settings
+[env.production]
+vars = { VITE_API_URL = "https://student-management-api.onrender.com" }
+
+[env.preview]
+vars = { VITE_API_URL = "https://student-management-api.onrender.com" }
+
+[env.development]
+vars = { VITE_API_URL = "http://localhost:5000" }
